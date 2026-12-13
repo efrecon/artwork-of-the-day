@@ -15,7 +15,7 @@ permissions:
 
 
 env:
-  AIC_RESOLUTION: "1920x1080"
+  AIC_RESOLUTION: "843"
   AIC_BACKGROUND: "#ffffff"
 
 jobs:
