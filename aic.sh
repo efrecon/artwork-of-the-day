@@ -19,6 +19,9 @@ if set -o | grep -q 'pipefail'; then set -o pipefail; fi
 # Target resolution for the image.
 : "${AIC_RESOLUTION:="1920x1080"}"
 
+# Maximum size for the requested image, this is to respect API requirements.
+: "${AIC_MAX_SIZE:=1686}"
+
 # Query to perform
 : "${AIC_QUERY:="$AIC_ROOTDIR/queries/random-oil-painting.json"}"
 
@@ -268,12 +271,15 @@ else
   if [ "$_width" -ge "$_height" ]; then
     trace "Found landscape image: %s (%sx%s)" "$ARTWORK_TITLE" "$_width" "$_height"
     AIC_SIZE="${AIC_RESOLUTION_W},"
+    AIC_SIZE="${AIC_MAX_SIZE},"
   elif [ "$_height" -ge "$_width" ]; then
     trace "Found portrait image: %s (%sx%s)" "$ARTWORK_TITLE" "$_width" "$_height"
     AIC_SIZE=",${AIC_RESOLUTION_H}"
+    AIC_SIZE=",${AIC_MAX_SIZE}"
   elif [ "$_width" -eq "$_height" ]; then
     trace "Found square image: %s (%sx%s)" "$ARTWORK_TITLE" "$_width" "$_height"
     AIC_SIZE="${AIC_RESOLUTION_W},"
+    AIC_SIZE="${AIC_MAX_SIZE},"
   fi
 fi
 
